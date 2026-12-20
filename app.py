@@ -15,18 +15,18 @@ st.set_page_config(page_title="VideoLM", page_icon="📓", layout="wide")
 
 MODEL = "gemini-2.5-flash"   # change this if you want another Gemini model
 
-# a little css to make it look like NotebookLM (dark, rounded cards)
+# a little css to make it look like NotebookLM (light, rounded cards)
 st.markdown("""
 <style>
-.stApp { background-color: #131314; color: #e3e3e3; }
-section[data-testid="stSidebar"] { background-color: #1e1f20; }
-h1, h2, h3 { color: #e3e3e3; }
-div[data-testid="stVerticalBlockBorderWrapper"] { border-radius: 16px; }
+.stApp { background-color: #f8f9fa; color: #1f1f1f; }
+section[data-testid="stSidebar"] { background-color: #ffffff; border-right: 1px solid #e0e0e0; }
+h1, h2, h3 { color: #1f1f1f; }
+div[data-testid="stVerticalBlockBorderWrapper"] { border-radius: 16px; background-color: #ffffff; }
 .stButton > button, .stDownloadButton > button {
-    border-radius: 20px; border: 1px solid #444; background-color: #2a2b2d; color: #e3e3e3;
+    border-radius: 20px; border: 1px solid #c4c7c5; background-color: #ffffff; color: #1f1f1f;
 }
-.stButton > button:hover { border-color: #8ab4f8; color: #8ab4f8; }
-.slide-title { font-size: 28px; font-weight: 600; color: #8ab4f8; }
+.stButton > button:hover { border-color: #1a73e8; color: #1a73e8; }
+.slide-title { font-size: 28px; font-weight: 600; color: #1a73e8; }
 </style>
 """, unsafe_allow_html=True)
 
