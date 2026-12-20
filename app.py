@@ -13,7 +13,8 @@ from pptx.util import Pt
 # ---------------- page setup ----------------
 st.set_page_config(page_title="VideoLM", page_icon="📓", layout="wide")
 
-MODEL = "gemini-2.5-flash"   # change this if you want another Gemini model
+# the app tries these models one by one until one works
+MODELS = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]
 
 # a little css to make it look like NotebookLM (light, rounded cards)
 st.markdown("""
@@ -88,11 +89,21 @@ def ask_gemini(prompt, as_json=False):
         config = types.GenerateContentConfig(response_mime_type="application/json")
     else:
         config = types.GenerateContentConfig()
-    response = client.models.generate_content(model=MODEL, contents=prompt, config=config)
-    text = response.text
-    if as_json:
-        return json.loads(text)
-    return text
+
+    last_error = None
+    for model in MODELS:
+        try:
+            response = client.models.generate_content(model=model, contents=prompt, config=config)
+            text = response.text
+            if as_json:
+                return json.loads(text)
+            return text
+        except Exception as e:
+            last_error = e   # try the next model
+
+    # if every model failed, show the real error on the screen
+    st.error("Gemini error: " + str(last_error))
+    st.stop()
 
 
 def short_text():
