@@ -14,7 +14,7 @@ from pptx.util import Pt
 st.set_page_config(page_title="VideoLM", page_icon="📓", layout="wide")
 
 # the app tries these models one by one until one works
-MODELS = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]
+MODELS = ["gemini-3.8-flash", "gemini-flash-latest", "gemini-2.5-flash"]
 
 # a little css to make it look like NotebookLM (light, rounded cards)
 st.markdown("""
@@ -90,7 +90,7 @@ def ask_gemini(prompt, as_json=False):
     else:
         config = types.GenerateContentConfig()
 
-    last_error = None
+    errors = []
     for model in MODELS:
         try:
             response = client.models.generate_content(model=model, contents=prompt, config=config)
@@ -99,10 +99,10 @@ def ask_gemini(prompt, as_json=False):
                 return json.loads(text)
             return text
         except Exception as e:
-            last_error = e   # try the next model
+            errors.append(model + ": " + str(e)[:150])   # try the next model
 
     # if every model failed, show the real error on the screen
-    st.error("Gemini error: " + str(last_error))
+    st.error("Gemini error. All models failed:\n\n" + "\n\n".join(errors))
     st.stop()
 
 
